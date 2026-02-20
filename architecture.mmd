@@ -1,0 +1,34 @@
+flowchart TD
+    User([Developer Machine])
+    
+    subgraph Docker_Container [Docker Environment: AWS Glue Libs]
+        direction TB
+        Jupyter[Jupyter Server]
+        Spark[Spark Engine]
+        Workspace[Project Workspace]
+    end
+    
+    User -- Port 8888 --> Jupyter
+    User -- Port 4040 --> Spark
+    User -- Volume Mount --> Workspace
+    
+    subgraph Tech_Stack [System Technology Stack]
+        Docker_Stack[<b>Docker</b><br/>Containerization]
+        Glue_Stack[<b>AWS Glue 4.0</b><br/>Runtime Environment]
+        PySpark_Stack[<b>PySpark</b><br/>Spark API]
+    end
+    
+    Docker_Stack -.-> Docker_Container
+    Glue_Stack -.-> Docker_Container
+    PySpark_Stack -.-> Spark
+
+    class User user
+    class Jupyter,Spark process
+    class Workspace storage
+    class Docker_Container,Tech_Stack group
+
+    classDef logic fill:#2d3436,stroke:#dfe6e9,stroke-width:2px,color:#fff
+    classDef storage fill:#0984e3,stroke:#74b9ff,stroke-width:2px,color:#fff
+    classDef process fill:#6c5ce7,stroke:#a29bfe,stroke-width:2px,color:#fff
+    classDef user fill:#00b894,stroke:#55efc4,stroke-width:2px,color:#fff
+    classDef group fill:#f1f2f6,stroke:#2f3542,stroke-width:1px,color:#2d3436
