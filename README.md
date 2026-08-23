@@ -1,6 +1,6 @@
 # PySpark Debug Toolkit
 
-Practical debugging helpers for PySpark and AWS Glue notebooks.
+Practical debugging helpers for PySpark and AWS Glue notebooks.[Personal notebook-first helpers for debugging PySpark and local AWS Glue applications. Experimental; not production-ready]
 
 This project grew out of a problem every data engineer eventually runs into: a Spark job fails, returns unexpected rows, or quietly hides the useful context behind lazy execution. The goal of this toolkit is to make notebook-based PySpark debugging more visible without rewriting the whole pipeline.
 
